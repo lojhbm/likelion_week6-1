@@ -24,6 +24,7 @@ from pages import views # page 앱의 views.py
 urlpatterns = [
     path("admin/", admin.site.urls),
     path ("", views.home, name="home"),  #127.0.0.1:8000/
-    path('blog/', include("blog.urls")),      
+    path('blog/', include("blog.urls")),   
     path("portfolio/", include("portfolio.urls")),
+    
 ]
