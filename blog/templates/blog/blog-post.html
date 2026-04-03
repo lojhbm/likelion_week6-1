@@ -1,22 +1,21 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
- <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Modern Business - Start Bootstrap Template</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}" />
-        <!-- Bootstrap icons-->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
-    </head>
-    <body class="d-flex flex-column">
-        <main class="flex-shrink-0">
-           <!-- Navigation-->
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog Home</title>
+
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+</head>
+
+<body class="d-flex flex-column h-100">
+<main class="flex-shrink-0">
+
+    <!-- 네비 그대로 유지 -->
+    <!-- Navigation-->
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container px-5">
                     <a class="navbar-brand" href="{%url 'home' %}">Start Bootstrap</a>
@@ -32,7 +31,6 @@
                                 <a class="nav-link dropdown-toggle" id="navbarDropdownBlog" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownBlog">
                                     <li><a class="dropdown-item" href="{% url 'blog:home' %}">Blog Home</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'blog:post' pk=1 %}">Blog Post</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
@@ -45,86 +43,100 @@
                         </ul>
                     </div>
                 </div>
-    </nav>
-    <!-- Page Header-->
-     
-    <header class="masthead">
-      <div class="container position-relative px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5 justify-content-center">
-          <div class="col-md-10 col-lg-8 col-xl-7">
-            <div class="post-heading">
-              <h1>게시글 목록</h1>
-              <p>사용자가 작성한 게시글 전체 목록 확인하기</p>
+            </nav>
+
+    <!-- 블로그 헤더 -->
+    <header class="py-5 bg-light border-bottom mb-4">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="fw-bold">블로그</h1>
+                <p class="text-muted">내가 쓴 글 모음</p>
             </div>
-          </div>
         </div>
-      </div>
     </header>
-    <!-- Post Content-->
-    <article class="mb-4">
-      <div class="container px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5 justify-content-center">
-          <!-- 세션 중 수정할 부분 여기서부터! -->
 
-          <!-- 게시글 하나의 preview -->
-           {% for post in posts %}
-          <div class="post-preview">
-            <a href="">
-              <!-- <p>{{ posts }}</p> -->
-               <a href="{% url 'blog:post' post.id %}">  
-              <h2 class="post-title">{{ post.title }}</h2>
-              <h3 class="post-subtitle">{{ post.body }}</h3>
-            </a>
-            <p class="post-meta">{{ post.created_at }}</p>
-          </div>
+    <!-- 글 목록 -->
+    <div class="container px-5">
+        <div class="row gx-5">
 
-          <!-- 구분선 -->
-          <hr class="my-4" />
-          {% endfor %}
-        </div>
-      </div>
-    </article>
-    <!-- Footer-->
-    <footer class="border-top">
-      <div class="container px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5 justify-content-center">
-          <div class="col-md-10 col-lg-8 col-xl-7">
-            <ul class="list-inline text-center">
-              <li class="list-inline-item">
-                <a href="#!">
-                  <span class="fa-stack fa-lg">
-                    <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-              <li class="list-inline-item">
-                <a href="#!">
-                  <span class="fa-stack fa-lg">
-                    <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-              <li class="list-inline-item">
-                <a href="#!">
-                  <span class="fa-stack fa-lg">
-                    <i class="fas fa-circle fa-stack-2x"></i>
-                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                  </span>
-                </a>
-              </li>
-            </ul>
-            <div class="small text-center text-muted fst-italic">
-              Copyright &copy; Your Website 2023
+            {% for post in posts %}
+            <div class="col-lg-4 mb-5">
+                <div class="card h-100 shadow-sm">
+
+                    <!-- 썸네일 -->
+                    <!-- <img class="card-img-top"
+                         src="https://dummyimage.com/600x350/ced4da/6c757d"
+                         alt="..." /> -->
+
+                    {% if post.photo %}
+                    <img class="card-img-top"
+                        src="{{ post.photo.url }}"
+                        style="height: 220px; object-fit: cover;"
+                        alt="..." />
+                    {% else %}
+                        <img class="card-img-top"
+                            src="https://dummyimage.com/600x350/ced4da/6c757d"
+                            style="height: 220px; object-fit: cover;"
+                            alt="..." />
+                    {% endif %}     
+                    
+                    <div class="card-body">
+                        <!-- 날짜 -->
+                        <div class="small text-muted">
+                            {{ post.created_at }}
+                        </div>
+
+                        <!-- 제목 -->
+                        <h2 class="card-title h5">
+                            {{ post.title }}
+                        </h2>
+
+                        <!-- 내용 요약 -->
+                        <p class="card-text">
+                            {{ post.content|truncatewords:20 }}
+                        </p>
+                    </div>
+
+                    <!-- 상세 페이지 이동 -->
+                    <div class="card-footer bg-transparent border-top-0">
+                        <a class="btn btn-primary btn-sm"
+                           href="{% url 'blog:post' post.pk %}">
+                           Read more →
+                        </a>
+                    </div>
+
+                </div>
             </div>
-          </div>
+            {% endfor %}
+            <!-- 페이지네이션 시작 -->
+            <div>
+                {% if posts.has_previous %}
+                <a href="?page=1"> &lt;&lt; &nbsp; </a>
+                <a href="?page={{ posts.previous_page_number }}"> &lt; &nbsp; </a>
+                {% endif %}
+
+                <span> {{ posts.number }} </span>
+                <span> / </span>
+                <span> {{ posts.paginator.num_pages }} </span>
+
+                {% if posts.has_next %}
+                <a href="?page={{ posts.next_page_number }}"> &nbsp; &gt; </a>
+                <a href="?page={{ posts.paginator.num_pages }}"> &nbsp; &gt;&gt; </a>
+                {% endif %}
+            </div>
+            <!-- 페이지네이션 끝 -->
         </div>
-      </div>
-    </footer>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="{% static 'js/scripts.js' %}"></script>
-  </body>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark py-4 mt-auto">
+    <div class="container px-5 text-center text-white">
+        <div class="small">Copyright &copy; My Blog</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

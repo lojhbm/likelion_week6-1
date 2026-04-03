@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>댓글 수정</title>
+
+    <link rel="icon" href="{% static 'assets/favicon.ico' %}" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+</head>
+
+<body class="d-flex flex-column h-100 bg-light">
+<main class="flex-shrink-0">
+
+   <!-- Navigation-->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="{%url 'home' %}">Start Bootstrap</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="{%url 'home' %}">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="navbarDropdownBlog" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownBlog">
+                                    <li><a class="dropdown-item" href="{% url 'blog:home' %}">Blog Home</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" id="navbarDropdownPortfolio" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Portfolio</a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownPortfolio">
+                                    <li><a class="dropdown-item" href="{% url 'portfolio' %}">Portfolio Overview</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'portfolio_detail' id=1 %}">Portfolio Item</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+
+    <!-- 헤더 -->
+    <header class="py-5 bg-white border-bottom">
+        <div class="container text-center">
+            <h2 class="fw-bold">댓글 수정</h2>
+            <p class="text-muted mb-0">댓글 내용을 수정하세요</p>
+        </div>
+    </header>
+
+    <!-- 본문 -->
+    <section class="py-5">
+        <div class="container px-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+
+                    <!-- 카드 -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+
+                            <form method="POST">
+                                {% csrf_token %}
+
+                                <!-- 입력폼 -->
+                                <div class="mb-3">
+                                    {{ comment_form.as_p }}
+                                </div>
+
+                                <!-- 버튼 -->
+                                <div class="d-flex justify-content-between">
+
+                                    <!-- 뒤로가기 -->
+                                    <a class="btn btn-outline-secondary"
+                                       href="{% url 'blog:post' post_id %}">
+                                       ← 돌아가기
+                                    </a>
+
+                                    <!-- 수정 -->
+                                    <button class="btn btn-primary">
+                                        수정 완료
+                                    </button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark py-4 mt-auto">
+    <div class="container text-center text-white">
+        <small>© My Blog</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
