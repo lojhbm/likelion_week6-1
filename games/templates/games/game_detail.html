@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>경기 상세 | BaseLog</title>
+
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 네비 -->
+<!--  네비게이션 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-5">
+                <a class="navbar-brand" href="{% url 'home' %}">⚾ BaseLog</a>
+
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog:home' %}">Community</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'games:game_list' %}">BaseLog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx?sort=HRA_RT">Record</a></li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">LOGOUT</a></li>
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">LOGIN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">SIGN UP</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+<div class="container mt-5">
+
+    <h2 class="mb-3">⚾ {{ game.away }} vs {{ game.home }}</h2>
+    <p class="text-muted">{{ game.time }}</p>
+
+    <hr>
+
+    <h4>이닝 선택</h4>
+
+    <div class="row">
+
+        {% for inning in innings %}
+        <div class="col-md-2 mb-3">
+            <div class="card text-center shadow">
+
+                <div class="card-body">
+                    <h5>{{ inning }}회</h5>
+
+                    {% if inning == current_inning %}
+                        <a href="#" class="btn btn-success">✍️ 기록하기</a>
+
+                    {% elif inning < current_inning %}
+                        <button class="btn btn-secondary" disabled>👀 보기</button>
+
+                    {% else %}
+                        <button class="btn btn-outline-secondary" disabled>🔒 잠김</button>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

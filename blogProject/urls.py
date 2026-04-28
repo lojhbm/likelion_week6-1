@@ -28,7 +28,10 @@ urlpatterns = [
     path ("", views.home, name="home"),  #127.0.0.1:8000/
     path('blog/', include("blog.urls")),   
     path("portfolio/", include("portfolio.urls")),
-    
+    path("games/", include("games.urls")), 
+    path('accounts/',include('accounts.urls', namespace='accounts')),
+    path('authaccounts/', include('allauth.urls')),
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

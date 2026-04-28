@@ -1,0 +1,11 @@
+<h2>{{ inning }}회 셋로그 작성</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        저장
+    </button>
+</form>

@@ -1,0 +1,46 @@
+<!--accounts/templates/signup.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 페이지</title>
+</head>
+
+<body>
+  <h1>회원가입</h1>
+  <form class="user" method="POST">
+    {% csrf_token %}
+    <div>
+      <input type="text" name="username" placeholder="ID 를 입력하세요.">
+    </div>
+    <div>
+      <div>
+        <input type="password" name="password" placeholder="PW를 입력하세요">
+      </div>
+      <div>
+        <input type="password" name="repeat" placeholder="PW를 다시 한 번 입력하세요">
+      </div>
+    </div>
+    <div>
+      <select name="team">
+        <option value="">팀 선택</option>
+        <option value="LG">LG 트윈스</option>
+        <option value="KT">KT 위즈</option>
+        <option value="SSG">SSG 랜더스</option>
+        <option value="NC">NC 다이노스</option>
+        <option value="두산">두산 베어스</option>
+        <option value="롯데">롯데 자이언츠</option>
+        <option value="삼성">삼성 라이온즈</option>
+        <option value="한화">한화 이글스</option>
+        <option value="키움">키움 히어로즈</option>
+        <option value="KIA">KIA 타이거즈</option>
+      </select>
+    </div>
+    <input type="submit" value="가입하기">
+  </form>
+</body>
+
+</html>

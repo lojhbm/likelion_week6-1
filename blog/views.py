@@ -25,7 +25,10 @@ def create(request):
     if request.method == 'POST' or request.method == 'FILES':
         form = PostModelForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            # form.save()
+            unfinished_form = form.save(commit=False)
+            unfinished_form.author = request.user
+            unfinished_form.save()
             return redirect('blog:home')
     else:
         form = PostModelForm()
@@ -64,6 +67,7 @@ def create_comment(request, id):
     if filled_form.is_valid():
         finished_form = filled_form.save(commit=False)
         finished_form.article = get_object_or_404(Post, pk=id)
+        finished_form.author = request.user
         finished_form.save()
     return redirect('blog:post', pk=id)
 
@@ -76,13 +80,13 @@ def update_comment(request, post_id, com_id):
         updated_form = CommentForm(request.POST, instance=comment)
         if updated_form.is_valid():
             updated_form.save()
-            return redirect('blog:post', pk=post_id)  # ✅ 수정
+            return redirect('blog:post', pk=post_id) 
     else:
         comment_form = CommentForm(instance=comment)
 
     return render(request, 'blog/comment_update.html', {
         'comment_form': comment_form,
-        'post_id': post_id   # ✅ 여기 제대로 넣기
+        'post_id': post_id   
     })
 
 # 댓글 삭제

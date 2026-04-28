@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,125 +13,131 @@
 </head>
 
 <body class="d-flex flex-column h-100">
-<main class="flex-shrink-0">
+    <main class="flex-shrink-0">
 
-   <!-- Navigation-->
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="{%url 'home' %}">Start Bootstrap</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                            <li class="nav-item"><a class="nav-link" href="{%url 'home' %}">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                            <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
-                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" id="navbarDropdownBlog" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownBlog">
-                                    <li><a class="dropdown-item" href="{% url 'blog:home' %}">Blog Home</a></li>
-                                </ul>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" id="navbarDropdownPortfolio" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Portfolio</a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownPortfolio">
-                                    <li><a class="dropdown-item" href="{% url 'portfolio' %}">Portfolio Overview</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'portfolio_detail' id=1 %}">Portfolio Item</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
+        <!--  네비게이션 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-5">
+                <a class="navbar-brand" href="{% url 'home' %}">⚾ BaseLog</a>
 
-    <!-- 상단 헤더 -->
-    <header class="py-5 bg-light border-bottom">
-        <div class="container px-5">
-            <div class="text-center">
-                <h1 class="fw-bold">{{ post.title }}</h1>
-                <p class="text-muted">{{ post.created_at }}</p>
-            </div>
-        </div>
-    </header>
-
-    <!-- 본문 -->
-    <section class="py-5">
-        <div class="container px-5">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-
-                    <!-- 본문 카드 -->
-                    <div class="card shadow-sm border-0">
-                        <div class="card-body p-5">
-                        {% if post.photo %}
-                        <img src="{{ post.photo.url }}" alt="" height="300">
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog:home' %}">Community</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'games:game_list' %}">BaseLog</a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                href="https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx?sort=HRA_RT">Record</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">LOGOUT</a></li>
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">LOGIN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">SIGN UP</a></li>
                         {% endif %}
-                            <!-- 내용 -->
-                            <p class="card-text" style="line-height: 1.8;">
-                                {{ post.body }}
-                            </p>
+                    </ul>
+                </div>
+            </div>
+        </nav>
 
+        <!-- 상단 헤더 -->
+        <header class="py-5 bg-light border-bottom">
+            <div class="container px-5">
+                <div class="text-center">
+                    <h1 class="fw-bold">{{ post.title }}</h1>
+                    <h4 class="post-author">작성자 : [{{post.author.team}}] {{post.author}}</h4>
+                    <p class="text-muted">{{ post.created_at }}</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 본문 -->
+        <section class="py-5">
+            <div class="container px-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+
+                        <!-- 본문 카드 -->
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-5">
+                                {% if post.photo %}
+                                <img src="{{ post.photo.url }}" alt="" height="300">
+                                {% endif %}
+                                <!-- 내용 -->
+                                <p class="card-text" style="line-height: 1.8;">
+                                    {{ post.body }}
+                                </p>
+
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- 버튼 영역 -->
-                    <div class="d-flex justify-content-between mt-4">
+                        <!-- 버튼 영역 -->
+                        <div class="d-flex justify-content-between mt-4">
 
-                        <!-- 목록으로 -->
-                        <a class="btn btn-outline-secondary"
-                           href="{% url 'blog:home' %}">
-                           ← 목록
-                        </a>
+                            <!-- 목록으로 -->
+                            <a class="btn btn-outline-secondary" href="{% url 'blog:home' %}">
+                                ← 목록
+                            </a>
 
-                        <!-- 수정/삭제 -->
+                            <!-- 수정/삭제 -->
+                            {% if request.user == post.author %}
+                            <div>
+                                <a class="btn btn-outline-primary me-2" href="{% url 'blog:post_update' post.id %}">
+                                    수정
+                                </a>
+                                <a class="btn btn-outline-danger" href="{% url 'blog:post_delete' post.id %}">
+                                    삭제
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
                         <div>
-                            <a class="btn btn-outline-primary me-2"
-                               href="{% url 'blog:post_update' post.id %}">
-                               수정
-                            </a>
-                            <a class="btn btn-outline-danger"
-                               href="{% url 'blog:post_delete' post.id %}">
-                               삭제
-                            </a>
-                        </div>
+                            <br>
+                            <h4>댓글</h4>
+                            {%if user.is_authenticated %}
+                            <form method="POST" action="{% url 'blog:create_comment' post.id %}">
+                                <br>
+                                {% csrf_token %}
+                                {{ comment_form.as_table }}
+                                <input type="submit" value="댓글 작성" />
+                            </form>
+                            {%else %}
+                            <h>댓글 작성은 로그인 후 사용해주세요</h>
+                            {% endif %}
+                            <div>
+                                <hr>
+                                {% for comment in post.comments.all %}
+                                <p> 댓글 작성자 : [{{ comment.author.team }}] {{comment.author}}</p>
+                                <p>{{ comment }}</p>
 
-                    </div>
-                    <div>
-                    <br>
-                    <h4>댓글</h4>
-                    <form method="POST" action="{% url 'blog:create_comment' post.id %}">
-                        <br>
-                        {% csrf_token %}
-                        {{ comment_form.as_table }}
-                        <input type="submit" value="댓글 작성" />
-                    </form>
-                    <div>
-                            <hr>
-                            {% for comment in post.comments.all %}
-                            <p>{{ comment }}</p>
-                            <a class="btn btn-primary text-uppercase" 
+                                <!--댓글 수정/삭제 여기부터-->
+                                {% if request.user == comment.author %}
+
+                                <a class="btn btn-primary text-uppercase"
                                     href="{% url 'blog:update_comment' post.id comment.id %}">댓글 수정</a>
-                            <a class="btn btn-primary text-uppercase"
+                                <a class="btn btn-primary text-uppercase"
                                     href="{% url 'blog:delete_comment' post.id comment.id %}">댓글 삭제</a>
-                            <hr>
-                            {% endfor %}
-                    </div>
+
+                                <hr>
+                                {%endif %}
+                                <!--댓글 수정/삭제 여기까지-->
+
+                                {% endfor %}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-4 mt-auto">
+        <div class="container px-5 text-center text-white">
+            <div class="small">Copyright &copy; My Blog</div>
         </div>
-    </section>
+    </footer>
 
-</main>
-
-<!-- Footer -->
-<footer class="bg-dark py-4 mt-auto">
-    <div class="container px-5 text-center text-white">
-        <div class="small">Copyright &copy; My Blog</div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

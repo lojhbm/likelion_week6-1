@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SetLog</title>
+
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .log-card {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            /* 4:3 */
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .log-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .log-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 13px;
+        }
+
+        .inning {
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column h-100">
+    <main class="flex-shrink-0">
+
+         <!--  네비게이션 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-5">
+                <a class="navbar-brand" href="{% url 'home' %}">⚾ BaseLog</a>
+
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog:home' %}">Community</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'games:game_list' %}">BaseLog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx?sort=HRA_RT">Record</a></li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">LOGOUT</a></li>
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">LOGIN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">SIGN UP</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- 헤더 -->
+        <header class="py-5 bg-light border-bottom mb-4">
+            <div class="container text-center">
+                <h1>⚾ BaseLog ⚾</h1>
+                <h3 class="text-muted">{{ game_id }} SetLog</h3>
+            </div>
+        </header>
+
+        <!-- ✅ 기록 작성 버튼 -->
+        {% if user.is_authenticated and status == 'today' %}
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="{% url 'games:create_setlog' game_id current_inning %}" class="btn btn-success">
+
+                {% if current_inning == 0 %}
+                 경기 시작 전 기록하기
+                {% else %}
+                 {{ current_inning }}회 기록하기
+                {% endif %}
+
+            </a>
+        </div> {% endif %}
+
+        <!-- ✅ 로그 리스트 -->
+        <div class="container px-5">
+            <div class="grid-container">
+
+                {% for log in logs %}
+                <div class="log-card">
+
+                    <!-- 배경 -->
+                    {% if log.photo %}
+                    <div class="log-bg" style="background-image: url('{{ log.photo.url }}');"></div>
+                    {% else %}
+                    <div class="log-bg" style="background-color: black;"></div>
+                    {% endif %}
+
+                    <!-- 오버레이 -->
+                    <div class="log-overlay">
+
+                        {% if log.inning == 0 %}
+                        <div class="inning">경기 시작 전</div>
+                        {% else %}
+                        <div class="inning">{{ log.inning }}회</div>
+                        {% endif %}
+
+                        <div>{{ log.content }}</div>
+                    </div>
+
+                </div>
+
+                {% empty %}
+                <p class="text-center">기록 없음</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </main>
+</body>
+
+</html>

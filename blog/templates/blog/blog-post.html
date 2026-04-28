@@ -1,142 +1,127 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Blog Home</title>
 
-    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}"/>
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
     <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
 </head>
 
 <body class="d-flex flex-column h-100">
-<main class="flex-shrink-0">
+    <main class="flex-shrink-0">
 
-    <!-- 네비 그대로 유지 -->
-    <!-- Navigation-->
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <div class="container px-5">
-                    <a class="navbar-brand" href="{%url 'home' %}">Start Bootstrap</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                            <li class="nav-item"><a class="nav-link" href="{%url 'home' %}">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                            <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
-                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" id="navbarDropdownBlog" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownBlog">
-                                    <li><a class="dropdown-item" href="{% url 'blog:home' %}">Blog Home</a></li>
-                                </ul>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" id="navbarDropdownPortfolio" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Portfolio</a>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownPortfolio">
-                                    <li><a class="dropdown-item" href="{% url 'portfolio' %}">Portfolio Overview</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'portfolio_detail' id=1 %}">Portfolio Item</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
+        <!-- 네비 그대로 유지 -->
+        <!--  네비게이션 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-5">
+                <a class="navbar-brand" href="{% url 'home' %}">⚾ BaseLog</a>
+
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog:home' %}">Community</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'games:game_list' %}">BaseLog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx?sort=HRA_RT">Record</a></li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">LOGOUT</a></li>
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">LOGIN</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:signup' %}">SIGN UP</a></li>
+                        {% endif %}
+                    </ul>
                 </div>
-            </nav>
-
-    <!-- 블로그 헤더 -->
-    <header class="py-5 bg-light border-bottom mb-4">
-        <div class="container">
-            <div class="text-center">
-                <h1 class="fw-bold">블로그</h1>
-                <p class="text-muted">내가 쓴 글 모음</p>
             </div>
-        </div>
-    </header>
+        </nav>
 
-    <!-- 글 목록 -->
-    <div class="container px-5">
-        <div class="row gx-5">
+        <!-- 블로그 헤더 -->
+        <header class="py-5 bg-light border-bottom mb-4">
+            <div class="container">
+                <div class="text-center">
+                    <h1 class="fw-bold">블로그</h1>
+                    <p class="text-muted">우리팀을 응원해보세요.</p>
+                </div>
+            </div>
+        </header>
 
-            {% for post in posts %}
-            <div class="col-lg-4 mb-5">
-                <div class="card h-100 shadow-sm">
+        <!-- 글 목록 -->
+        <div class="container px-5">
+            <div class="row gx-5">
 
-                    <!-- 썸네일 -->
-                    <!-- <img class="card-img-top"
+                {% for post in posts %}
+                <div class="col-lg-4 mb-5">
+                    <div class="card h-100 shadow-sm">
+
+                        <!-- 썸네일 -->
+                        <!-- <img class="card-img-top"
                          src="https://dummyimage.com/600x350/ced4da/6c757d"
                          alt="..." /> -->
 
-                    {% if post.photo %}
-                    <img class="card-img-top"
-                        src="{{ post.photo.url }}"
-                        style="height: 220px; object-fit: cover;"
-                        alt="..." />
-                    {% else %}
-                        <img class="card-img-top"
-                            src="https://dummyimage.com/600x350/ced4da/6c757d"
-                            style="height: 220px; object-fit: cover;"
+                        {% if post.photo %}
+                        <img class="card-img-top" src="{{ post.photo.url }}" style="height: 220px; object-fit: cover;"
                             alt="..." />
-                    {% endif %}     
-                    
-                    <div class="card-body">
-                        <!-- 날짜 -->
-                        <div class="small text-muted">
-                            {{ post.created_at }}
+                        {% else %}
+                        <img class="card-img-top" src="https://dummyimage.com/600x350/ced4da/6c757d"
+                            style="height: 220px; object-fit: cover;" alt="..." />
+                        {% endif %}
+
+                        <div class="card-body">
+                            <!-- 날짜 -->
+                            <div class="small text-muted">
+                                {{ post.created_at }}
+                            </div>
+
+                            <!-- 제목 -->
+                            <h2 class="card-title h5">
+                                {{ post.title }}
+                            </h2>
+                            <div style="font-size: 16px;">작성자 : [{{ post.author.team }}] {{post.author}}</div>
+
                         </div>
 
-                        <!-- 제목 -->
-                        <h2 class="card-title h5">
-                            {{ post.title }}
-                        </h2>
+                        <!-- 상세 페이지 이동 -->
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a class="btn btn-primary btn-sm" href="{% url 'blog:post' post.pk %}">
+                                Read more →
+                            </a>
+                        </div>
 
-                        <!-- 내용 요약 -->
-                        <p class="card-text">
-                            {{ post.content|truncatewords:20 }}
-                        </p>
                     </div>
-
-                    <!-- 상세 페이지 이동 -->
-                    <div class="card-footer bg-transparent border-top-0">
-                        <a class="btn btn-primary btn-sm"
-                           href="{% url 'blog:post' post.pk %}">
-                           Read more →
-                        </a>
-                    </div>
-
                 </div>
-            </div>
-            {% endfor %}
-            <!-- 페이지네이션 시작 -->
-            <div>
-                {% if posts.has_previous %}
-                <a href="?page=1"> &lt;&lt; &nbsp; </a>
-                <a href="?page={{ posts.previous_page_number }}"> &lt; &nbsp; </a>
-                {% endif %}
+                {% endfor %}
+                <!-- 페이지네이션 시작 -->
+                <div>
+                    {% if posts.has_previous %}
+                    <a href="?page=1"> &lt;&lt; &nbsp; </a>
+                    <a href="?page={{ posts.previous_page_number }}"> &lt; &nbsp; </a>
+                    {% endif %}
 
-                <span> {{ posts.number }} </span>
-                <span> / </span>
-                <span> {{ posts.paginator.num_pages }} </span>
+                    <span> {{ posts.number }} </span>
+                    <span> / </span>
+                    <span> {{ posts.paginator.num_pages }} </span>
 
-                {% if posts.has_next %}
-                <a href="?page={{ posts.next_page_number }}"> &nbsp; &gt; </a>
-                <a href="?page={{ posts.paginator.num_pages }}"> &nbsp; &gt;&gt; </a>
-                {% endif %}
+                    {% if posts.has_next %}
+                    <a href="?page={{ posts.next_page_number }}"> &nbsp; &gt; </a>
+                    <a href="?page={{ posts.paginator.num_pages }}"> &nbsp; &gt;&gt; </a>
+                    {% endif %}
+                </div>
+                <!-- 페이지네이션 끝 -->
             </div>
-            <!-- 페이지네이션 끝 -->
         </div>
-    </div>
 
-</main>
+    </main>
 
-<!-- Footer -->
-<footer class="bg-dark py-4 mt-auto">
-    <div class="container px-5 text-center text-white">
-        <div class="small">Copyright &copy; My Blog</div>
-    </div>
-</footer>
+    <!-- Footer -->
+    <footer class="bg-dark py-4 mt-auto">
+        <div class="container px-5 text-center text-white">
+            <div class="small">Copyright &copy; My Blog</div>
+        </div>
+    </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
